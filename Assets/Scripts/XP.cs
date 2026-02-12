@@ -39,7 +39,8 @@ public class XP : MonoBehaviour
             goalXP += 15;
             Level += 1;
         }
-        XPbar.fillAmount = XPamount / goalXP;
+        float targetFill = XPamount / goalXP;
+        XPbar.fillAmount = Mathf.Lerp(XPbar.fillAmount, targetFill, Time.unscaledDeltaTime * 10f);
         XPText.text = XPamount + "/" + goalXP;
     }
 }

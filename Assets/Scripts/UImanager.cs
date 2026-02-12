@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class UImanager : MonoBehaviour
 {
@@ -18,9 +19,11 @@ public class UImanager : MonoBehaviour
     public GameManager gameManager;
 
     public static bool GameIsPaused = false;
+    Color ammoBarDefaultColor;
     // Start is called before the first frame update
     void Start()
     {
+        if (ammoBar != null) ammoBarDefaultColor = ammoBar.color;
         pauseMenu.gameObject.SetActive(false);
         Deathscreen.gameObject.SetActive(false);
         startSelect.gameObject.SetActive(true);
@@ -29,9 +32,20 @@ public class UImanager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float i = shooting.Ammo/shooting.FullAmmo;
+        float targetFill = shooting.Ammo / shooting.FullAmmo;
+        ammoBar.fillAmount = Mathf.Lerp(ammoBar.fillAmount, targetFill, Time.unscaledDeltaTime * 10f);
 
-        ammoBar.fillAmount = i;
+        // Palette: Pulse color when ammo is low
+        if (targetFill < 0.25f)
+        {
+            float pulse = Mathf.PingPong(Time.unscaledTime * 4f, 1f);
+            ammoBar.color = Color.Lerp(ammoBarDefaultColor, Color.red, pulse);
+        }
+        else
+        {
+            ammoBar.color = ammoBarDefaultColor;
+        }
+
         if (GameIsPaused == true)
         {
             pauseMenu.gameObject.SetActive(true);
@@ -58,6 +72,12 @@ public class UImanager : MonoBehaviour
                 GameIsPaused = true;
             }
 
+        }
+
+        // Palette: Add 'R' to restart when dead
+        if (helf.Isdead && Input.GetKeyDown(KeyCode.R))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
         
