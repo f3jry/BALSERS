@@ -24,9 +24,12 @@ public class helf : MonoBehaviour
 
     public GameObject defvec;
     public static bool Isdead;
+    private Color originalBarColor;
+
     // Start is called before the first frame update
     void Start()
     {
+        if (helthBar != null) originalBarColor = helthBar.color;
         fullhelf = 15;
         Helf = fullhelf;
         Isdead = false;
@@ -47,11 +50,21 @@ public class helf : MonoBehaviour
         {
             deathscreen.gameObject.SetActive(false);
         }
-        helthBar.fillAmount = Helf/fullhelf;
+        float targetHelfFill = Helf / fullhelf;
+        helthBar.fillAmount = Mathf.Lerp(helthBar.fillAmount, targetHelfFill, Time.unscaledDeltaTime * 10f);
+
+        if (targetHelfFill < 0.3f && !Isdead)
+        {
+            helthBar.color = Color.Lerp(originalBarColor, Color.red, Mathf.PingPong(Time.unscaledTime * 3f, 1f));
+        }
+        else
+        {
+            helthBar.color = originalBarColor;
+        }
 
         helfText.text = Helf + " / " + fullhelf;
 
-        if(Helf <= 0)
+        if (Helf <= 0)
         {
             if(kakat == false)
             {
