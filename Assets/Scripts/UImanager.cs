@@ -18,20 +18,38 @@ public class UImanager : MonoBehaviour
     public GameManager gameManager;
 
     public static bool GameIsPaused = false;
+
+    private Color originalAmmoColor;
+
     // Start is called before the first frame update
     void Start()
     {
         pauseMenu.gameObject.SetActive(false);
         Deathscreen.gameObject.SetActive(false);
         startSelect.gameObject.SetActive(true);
+
+        if (ammoBar != null)
+        {
+            originalAmmoColor = ammoBar.color;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        float i = shooting.Ammo/shooting.FullAmmo;
+        float ammoRatio = shooting.Ammo/shooting.FullAmmo;
 
-        ammoBar.fillAmount = i;
+        ammoBar.fillAmount = ammoRatio;
+
+        if (ammoRatio < 0.25f)
+        {
+            ammoBar.color = Color.Lerp(originalAmmoColor, Color.red, Mathf.PingPong(Time.unscaledTime * 2, 1));
+        }
+        else
+        {
+            ammoBar.color = originalAmmoColor;
+        }
+
         if (GameIsPaused == true)
         {
             pauseMenu.gameObject.SetActive(true);
