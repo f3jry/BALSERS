@@ -1,0 +1,3 @@
+## 2026-02-25 - Smooth HUD Transitions and Low Resource Alerts
+**Learning:** Using `Time.unscaledDeltaTime` and `Time.unscaledTime` for HUD animations (like health bar smoothing and pulsing alerts) ensures that critical visual feedback remains consistent and visible even when the game is paused or the time scale is modified. Additionally, rounding resource values with `Mathf.CeilToInt` and clamping with `Mathf.Max(0, ...)` prevents confusing UI displays like negative health or long decimal strings.
+**Action:** Always use unscaled time for UI polish and ensure resource numbers are cleanly formatted for readability.
