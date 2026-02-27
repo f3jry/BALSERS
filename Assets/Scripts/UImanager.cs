@@ -10,6 +10,7 @@ public class UImanager : MonoBehaviour
 
 
     public Image ammoBar;
+    private Color originalAmmoColor;
 
     public GameObject Deathscreen;
     public GameObject pauseMenu;
@@ -24,14 +25,30 @@ public class UImanager : MonoBehaviour
         pauseMenu.gameObject.SetActive(false);
         Deathscreen.gameObject.SetActive(false);
         startSelect.gameObject.SetActive(true);
+
+        if (ammoBar != null)
+        {
+            originalAmmoColor = ammoBar.color;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        float i = shooting.Ammo/shooting.FullAmmo;
+        float i = shooting.Ammo / shooting.FullAmmo;
 
         ammoBar.fillAmount = i;
+
+        if (i < 0.25f && !helf.Isdead)
+        {
+            float lerp = Mathf.PingPong(Time.unscaledTime * 2f, 1f);
+            ammoBar.color = Color.Lerp(originalAmmoColor, Color.yellow, lerp);
+        }
+        else
+        {
+            ammoBar.color = originalAmmoColor;
+        }
+
         if (GameIsPaused == true)
         {
             pauseMenu.gameObject.SetActive(true);
