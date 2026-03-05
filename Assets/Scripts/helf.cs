@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +24,10 @@ public class helf : MonoBehaviour
 
     public GameObject defvec;
     public static bool Isdead;
+
+    private Color originalBarColor;
+    private Color originalTextColor;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -33,7 +37,8 @@ public class helf : MonoBehaviour
         kakat = false;
         SuperPowerSelect.isvecowned = false;
 
-
+        if (helthBar != null) originalBarColor = helthBar.color;
+        if (helfText != null) originalTextColor = helfText.color;
     }
 
     // Update is called once per frame
@@ -47,9 +52,24 @@ public class helf : MonoBehaviour
         {
             deathscreen.gameObject.SetActive(false);
         }
-        helthBar.fillAmount = Helf/fullhelf;
 
-        helfText.text = Helf + " / " + fullhelf;
+        float fill = Helf / fullhelf;
+        helthBar.fillAmount = fill;
+
+        helfText.text = Mathf.Max(0, Mathf.CeilToInt(Helf)) + " / " + Mathf.CeilToInt(fullhelf);
+
+        // Low health pulsing alert (below 25%)
+        if (fill <= 0.25f && !Isdead)
+        {
+            float lerp = Mathf.PingPong(Time.unscaledTime * 2f, 1f);
+            if (helthBar != null) helthBar.color = Color.Lerp(originalBarColor, Color.red, lerp);
+            if (helfText != null) helfText.color = Color.Lerp(originalTextColor, Color.red, lerp);
+        }
+        else
+        {
+            if (helthBar != null) helthBar.color = originalBarColor;
+            if (helfText != null) helfText.color = originalTextColor;
+        }
 
         if(Helf <= 0)
         {
