@@ -20,6 +20,9 @@ public class helf : MonoBehaviour
 
     public Text helfText;
 
+    private Color originalHealthBarColor;
+    private Color originalHealthTextColor;
+
     bool kakat = false;
 
     public GameObject defvec;
@@ -33,7 +36,8 @@ public class helf : MonoBehaviour
         kakat = false;
         SuperPowerSelect.isvecowned = false;
 
-
+        if (helthBar != null) originalHealthBarColor = helthBar.color;
+        if (helfText != null) originalHealthTextColor = helfText.color;
     }
 
     // Update is called once per frame
@@ -47,9 +51,28 @@ public class helf : MonoBehaviour
         {
             deathscreen.gameObject.SetActive(false);
         }
-        helthBar.fillAmount = Helf/fullhelf;
+        float fillAmount = Helf / fullhelf;
+        if (helthBar != null)
+        {
+            helthBar.fillAmount = fillAmount;
 
-        helfText.text = Helf + " / " + fullhelf;
+            if (fillAmount <= 0.25f && Helf > 0)
+            {
+                float lerp = Mathf.PingPong(Time.unscaledTime * 2f, 1f);
+                helthBar.color = Color.Lerp(originalHealthBarColor, Color.red, lerp);
+                if (helfText != null) helfText.color = Color.Lerp(originalHealthTextColor, Color.red, lerp);
+            }
+            else
+            {
+                helthBar.color = originalHealthBarColor;
+                if (helfText != null) helfText.color = originalHealthTextColor;
+            }
+        }
+
+        if (helfText != null)
+        {
+            helfText.text = Mathf.CeilToInt(Mathf.Max(0, Helf)) + " / " + Mathf.CeilToInt(fullhelf);
+        }
 
         if(Helf <= 0)
         {
