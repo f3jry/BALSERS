@@ -19,6 +19,7 @@ public class shooting : MonoBehaviour
     float nexttimetofire = 0;
 
     public Text AmmoText;
+    private Color originalAmmoTextColor;
     public static float Ammo;
     public static float FullAmmo = 20;
 
@@ -48,12 +49,25 @@ public class shooting : MonoBehaviour
         FullAmmo = 40;
         Ammo = FullAmmo;
         selectedWeapon = 1;
+
+        if (AmmoText != null) originalAmmoTextColor = AmmoText.color;
     }
 
     // Update is called once per frame
     void Update()
     {
-        AmmoText.text = Ammo + "/" + FullAmmo;
+        if (AmmoText != null)
+        {
+            AmmoText.text = Mathf.CeilToInt(Mathf.Max(0, Ammo)) + "/" + Mathf.CeilToInt(FullAmmo);
+            if (Ammo / FullAmmo <= 0.25f && Ammo > 0)
+            {
+                AmmoText.color = Color.Lerp(originalAmmoTextColor, Color.yellow, Mathf.PingPong(Time.unscaledTime * 2f, 1f));
+            }
+            else
+            {
+                AmmoText.color = originalAmmoTextColor;
+            }
+        }
         if (Input.GetMouseButton(0) && Time.time >= nexttimetofire)
         {
 
