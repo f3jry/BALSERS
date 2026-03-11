@@ -1,0 +1,3 @@
+## 2025-05-14 - Pulsing Resource Alerts & UI Robustness
+**Learning:** Visual feedback for critical resources (health < 25%, ammo < 25%) is most effective when using high-contrast pulsing (e.g., Color.Lerp with Mathf.PingPong). In Unity projects, adding null checks to all serialized UI components in `Update` and `Start` is a critical UX/stability pattern to prevent game-breaking NullReferenceExceptions when assets or references are missing.
+**Action:** Always implement defensive null checks for UI elements and use `Mathf.PingPong` with `unscaledTime` for status alerts to ensure visibility during pauses or time-slow effects.
