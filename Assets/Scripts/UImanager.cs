@@ -15,39 +15,58 @@ public class UImanager : MonoBehaviour
     public GameObject pauseMenu;
     public GameObject startSelect;
 
+    private Color originalAmmoColor;
+
     public GameManager gameManager;
 
     public static bool GameIsPaused = false;
     // Start is called before the first frame update
     void Start()
     {
-        pauseMenu.gameObject.SetActive(false);
-        Deathscreen.gameObject.SetActive(false);
-        startSelect.gameObject.SetActive(true);
+        if (pauseMenu != null) pauseMenu.gameObject.SetActive(false);
+        if (Deathscreen != null) Deathscreen.gameObject.SetActive(false);
+        if (startSelect != null) startSelect.gameObject.SetActive(true);
+
+        if (ammoBar != null)
+        {
+            originalAmmoColor = ammoBar.color;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        float i = shooting.Ammo/shooting.FullAmmo;
-
-        ammoBar.fillAmount = i;
-        if (GameIsPaused == true)
+        if (ammoBar != null)
         {
-            pauseMenu.gameObject.SetActive(true);
+            float i = shooting.Ammo / shooting.FullAmmo;
+            ammoBar.fillAmount = i;
 
+            if (i <= 0.25f)
+            {
+                ammoBar.color = Color.Lerp(originalAmmoColor, Color.yellow, Mathf.PingPong(Time.unscaledTime * 2f, 1f));
+            }
+            else
+            {
+                ammoBar.color = originalAmmoColor;
+            }
         }
-        else
+
+        if (pauseMenu != null)
         {
-            pauseMenu.gameObject.SetActive(false);
-
-
+            if (GameIsPaused == true)
+            {
+                pauseMenu.gameObject.SetActive(true);
+            }
+            else
+            {
+                pauseMenu.gameObject.SetActive(false);
+            }
         }
 
-        damgeText.text = PlayerMovement.damage.ToString();
-        ScaleText.text = collisionDetector.bulletScale.ToString();
+        if (damgeText != null) damgeText.text = PlayerMovement.damage.ToString();
+        if (ScaleText != null) ScaleText.text = collisionDetector.bulletScale.ToString();
 
-        if(Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
             if(GameIsPaused == true)
             {
