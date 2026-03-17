@@ -53,7 +53,11 @@ public class shooting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        AmmoText.text = Ammo + "/" + FullAmmo;
+        if (AmmoText != null)
+        {
+            AmmoText.text = Mathf.CeilToInt(Mathf.Max(0, Ammo)) + "/" + Mathf.CeilToInt(FullAmmo);
+        }
+
         if (Input.GetMouseButton(0) && Time.time >= nexttimetofire)
         {
 
