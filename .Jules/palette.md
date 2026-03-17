@@ -1,0 +1,3 @@
+## 2025-05-14 - [HUD Status Feedback Polish]
+**Learning:** Implementing pulsing visual alerts for critical resource thresholds (e.g., <25% health/ammo) using `Color.Lerp` and `Mathf.PingPong` with `Time.unscaledTime` provides clear peripheral feedback that remains consistent regardless of game time scaling. Adding null checks and clean rounding for UI text elements significantly improves stability and professionalism in legacy Unity projects.
+**Action:** Always include null checks for serialized UI components in `Update()` and use `Time.unscaledTime` for UI-layer animations to ensure they remain functional during pauses or slow-motion effects.
