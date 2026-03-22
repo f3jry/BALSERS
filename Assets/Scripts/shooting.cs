@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -53,7 +53,7 @@ public class shooting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        AmmoText.text = Ammo + "/" + FullAmmo;
+        AmmoText.text = Mathf.CeilToInt(Mathf.Max(0, Ammo)) + "/" + Mathf.CeilToInt(FullAmmo);
         if (Input.GetMouseButton(0) && Time.time >= nexttimetofire)
         {
 
@@ -147,4 +147,3 @@ public class shooting : MonoBehaviour
     }
 
 }
-
