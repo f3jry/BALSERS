@@ -30,7 +30,11 @@ public class XP : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        LevelText.text = "Level:" + Level;
+        if (LevelText != null)
+        {
+            LevelText.text = "Level:" + Level;
+        }
+
         if(XPamount >= goalXP)
         {
             SuperPowerSelect.IsStart = true;
@@ -39,7 +43,15 @@ public class XP : MonoBehaviour
             goalXP += 15;
             Level += 1;
         }
-        XPbar.fillAmount = XPamount / goalXP;
-        XPText.text = XPamount + "/" + goalXP;
+
+        if (XPbar != null)
+        {
+            XPbar.fillAmount = XPamount / goalXP;
+        }
+
+        if (XPText != null)
+        {
+            XPText.text = Mathf.CeilToInt(Mathf.Max(0, XPamount)) + "/" + Mathf.CeilToInt(goalXP);
+        }
     }
 }
