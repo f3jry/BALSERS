@@ -40,6 +40,6 @@ public class XP : MonoBehaviour
             Level += 1;
         }
         XPbar.fillAmount = XPamount / goalXP;
-        XPText.text = XPamount + "/" + goalXP;
+        XPText.text = Mathf.CeilToInt(XPamount) + "/" + Mathf.CeilToInt(goalXP);
     }
 }
