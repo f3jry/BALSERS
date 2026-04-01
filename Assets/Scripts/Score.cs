@@ -21,8 +21,14 @@ public class Score : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ScoreText.text = score.ToString();
-        highScoreText.text = highscore.ToString();
+        if (ScoreText != null)
+        {
+            ScoreText.text = Mathf.CeilToInt(Mathf.Max(0, score)).ToString();
+        }
+        if (highScoreText != null)
+        {
+            highScoreText.text = Mathf.CeilToInt(Mathf.Max(0, highscore)).ToString();
+        }
 
         if (score >= highscore)
         {
