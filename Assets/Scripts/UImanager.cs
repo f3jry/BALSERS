@@ -15,6 +15,8 @@ public class UImanager : MonoBehaviour
     public GameObject pauseMenu;
     public GameObject startSelect;
 
+    private Color originalAmmoColor;
+
     public GameManager gameManager;
 
     public static bool GameIsPaused = false;
@@ -24,14 +26,33 @@ public class UImanager : MonoBehaviour
         pauseMenu.gameObject.SetActive(false);
         Deathscreen.gameObject.SetActive(false);
         startSelect.gameObject.SetActive(true);
+
+        if (ammoBar != null)
+        {
+            originalAmmoColor = ammoBar.color;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        float i = shooting.Ammo/shooting.FullAmmo;
+        float i = shooting.Ammo / shooting.FullAmmo;
 
-        ammoBar.fillAmount = i;
+        if (ammoBar != null)
+        {
+            ammoBar.fillAmount = i;
+
+            if (ammoBar.fillAmount < 0.25f)
+            {
+                float lerp = Mathf.PingPong(Time.unscaledTime * 4f, 1f);
+                ammoBar.color = Color.Lerp(originalAmmoColor, Color.yellow, lerp);
+            }
+            else
+            {
+                ammoBar.color = originalAmmoColor;
+            }
+        }
+
         if (GameIsPaused == true)
         {
             pauseMenu.gameObject.SetActive(true);
@@ -44,8 +65,8 @@ public class UImanager : MonoBehaviour
 
         }
 
-        damgeText.text = PlayerMovement.damage.ToString();
-        ScaleText.text = collisionDetector.bulletScale.ToString();
+        damgeText.text = Mathf.CeilToInt(Mathf.Max(0, PlayerMovement.damage)).ToString();
+        ScaleText.text = collisionDetector.bulletScale.ToString("F1");
 
         if(Input.GetKeyDown(KeyCode.Escape))
         {
