@@ -8,6 +8,10 @@ public class SuperPowerSelect : MonoBehaviour
     public Image icon2;
     public Image icon3;
 
+    public Text desc1;
+    public Text desc2;
+    public Text desc3;
+
     public Sprite[] sprite;
     public static int SuperPower;
 
@@ -102,137 +106,68 @@ public class SuperPowerSelect : MonoBehaviour
         }
     }
 
+    string GetDescription(int id)
+    {
+        switch (id)
+        {
+            case 1: return "Health +6";
+            case 2: return "Damage +7";
+            case 3: return "Speed +0.05";
+            case 4: return "Unlock Content";
+            case 5: return "Max Ammo +40";
+            case 6: return "Score Multiplier +0.3";
+            case 7: return "Unlock Uzi";
+            case 8: return "Ultimate Boost";
+            default: return "";
+        }
+    }
+
     public void Enable()
     {
         gameObject.SetActive(true);
-        
+
+        r = Random.Range(1, maxint);
+        rr = Random.Range(1, maxint);
+        rrr = Random.Range(1, maxint);
+
+        while (r == rr)
+        {
             r = Random.Range(1, maxint);
             rr = Random.Range(1, maxint);
             rrr = Random.Range(1, maxint);
-
-            while (r == rr)
-            {
-                r = Random.Range(1, maxint);
-                rr = Random.Range(1, maxint);
-                rrr = Random.Range(1, maxint);
-            }
-
-            while (rr == rrr)
-            {
-                r = Random.Range(1, maxint);
-                rr = Random.Range(1, maxint);
-                rrr = Random.Range(1, maxint);
-            }
-
-            while (rrr == r)
-            {
-                r = Random.Range(1, maxint);
-                rr = Random.Range(1, maxint);
-                rrr = Random.Range(1, maxint);
-            }
-
-        if (r == 1)
-        {
-            icon1.sprite = sprite[0];
-        }
-        else if (r == 2)
-        {
-            icon1.sprite = sprite[1];
-        }
-        else if (r == 3)
-        {
-            icon1.sprite = sprite[2];
-        }
-        else if (r == 4)
-        {
-            icon1.sprite = sprite[3];
-        }
-        else if (r == 5)
-        {
-            icon1.sprite = sprite[4];
-        }
-        else if (r == 6)
-        {
-            icon1.sprite = sprite[5];
-        }
-        else if (r == 7)
-        {
-            icon1.sprite = sprite[6];
-        }
-        else if (r == 8)
-        {
-            icon1.sprite = sprite[7];
         }
 
-        if (rr == 1)
+        while (rr == rrr)
         {
-            icon2.sprite = sprite[0];
-        }
-        else if (rr == 2)
-        {
-            icon2.sprite = sprite[1];
-        }
-        else if (rr == 3)
-        {
-            icon2.sprite = sprite[2];
-        }
-        else if (rr == 4)
-        {
-            icon2.sprite = sprite[3];
-        }
-        else if (rr == 5)
-        {
-            icon2.sprite = sprite[4];
-        }
-        else if (rr == 6)
-        {
-            icon2.sprite = sprite[5];
-        }
-        else if (rr == 7)
-        {
-            icon2.sprite = sprite[6];
-        }
-        else if (rr == 8)
-        {
-            icon2.sprite = sprite[7];
+            r = Random.Range(1, maxint);
+            rr = Random.Range(1, maxint);
+            rrr = Random.Range(1, maxint);
         }
 
-
-        if (rrr == 1)
+        while (rrr == r)
         {
-            //vic zivotu
-            icon3.sprite = sprite[0];
-        }
-        else if (rrr == 2)
-        {
-            //
-            icon3.sprite = sprite[1];
-        }
-        else if (rrr == 3)
-        {
-            icon3.sprite = sprite[2];
-        }
-        else if (rrr == 4)
-        {
-            icon3.sprite = sprite[3];
-        }
-        else if (rrr == 5)
-        {
-            icon3.sprite = sprite[4];
-        }
-        else if (rrr == 6)
-        {
-            icon3.sprite = sprite[5];
-        }
-        else if (rrr == 7)
-        {
-            icon3.sprite = sprite[6];
-        }
-        else if (rrr == 8)
-        {
-            icon3.sprite = sprite[7];
+            r = Random.Range(1, maxint);
+            rr = Random.Range(1, maxint);
+            rrr = Random.Range(1, maxint);
         }
 
+        if (r >= 1 && r <= 8)
+        {
+            icon1.sprite = sprite[r - 1];
+            if (desc1 != null) desc1.text = GetDescription(r);
+        }
+
+        if (rr >= 1 && rr <= 8)
+        {
+            icon2.sprite = sprite[rr - 1];
+            if (desc2 != null) desc2.text = GetDescription(rr);
+        }
+
+        if (rrr >= 1 && rrr <= 8)
+        {
+            icon3.sprite = sprite[rrr - 1];
+            if (desc3 != null) desc3.text = GetDescription(rrr);
+        }
     }
 
     public void Disable()
