@@ -24,6 +24,9 @@ public class helf : MonoBehaviour
 
     public GameObject defvec;
     public static bool Isdead;
+
+    Color originalColor;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -33,7 +36,10 @@ public class helf : MonoBehaviour
         kakat = false;
         SuperPowerSelect.isvecowned = false;
 
-
+        if (helthBar != null)
+        {
+            originalColor = helthBar.color;
+        }
     }
 
     // Update is called once per frame
@@ -41,15 +47,31 @@ public class helf : MonoBehaviour
     {
         if(Isdead == true)
         {
-            deathscreen.gameObject.SetActive(true);
+            if (deathscreen != null) deathscreen.gameObject.SetActive(true);
         }
         else
         {
-            deathscreen.gameObject.SetActive(false);
+            if (deathscreen != null) deathscreen.gameObject.SetActive(false);
         }
-        helthBar.fillAmount = Helf/fullhelf;
 
-        helfText.text = Helf + " / " + fullhelf;
+        if (helthBar != null)
+        {
+            helthBar.fillAmount = Helf / fullhelf;
+
+            if (Helf / fullhelf <= 0.25f)
+            {
+                helthBar.color = Color.Lerp(originalColor, Color.red, Mathf.PingPong(Time.unscaledTime * 2f, 1f));
+            }
+            else
+            {
+                helthBar.color = originalColor;
+            }
+        }
+
+        if (helfText != null)
+        {
+            helfText.text = Mathf.Max(0, Mathf.CeilToInt(Helf)) + " / " + Mathf.CeilToInt(fullhelf);
+        }
 
         if(Helf <= 0)
         {
