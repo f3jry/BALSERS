@@ -1,0 +1,3 @@
+## 2025-05-14 - Critical Resource Alerts in Time-Dilated Environments
+**Learning:** In games featuring time-dilation or pause mechanics (like 'BALSERS'), HUD animations and alerts (such as low-health pulses) should utilize 'Time.unscaledTime' or 'Time.unscaledDeltaTime'. This ensures that critical feedback frequency remains consistent and visible to the player even when the simulation speed is reduced or paused, preventing the UX feedback from becoming sluggish or stationary exactly when the player needs it most.
+**Action:** Always use unscaled time for UI/UX animations and feedback loops in projects with dynamic time scales to maintain consistent player awareness.
