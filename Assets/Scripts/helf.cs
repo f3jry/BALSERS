@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,6 +20,8 @@ public class helf : MonoBehaviour
 
     public Text helfText;
 
+    private Color originalBarColor;
+
     bool kakat = false;
 
     public GameObject defvec;
@@ -33,27 +35,48 @@ public class helf : MonoBehaviour
         kakat = false;
         SuperPowerSelect.isvecowned = false;
 
-
+        if (helthBar != null)
+        {
+            originalBarColor = helthBar.color;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(Isdead == true)
+        if (Isdead == true)
         {
-            deathscreen.gameObject.SetActive(true);
+            if (deathscreen != null) deathscreen.gameObject.SetActive(true);
         }
         else
         {
-            deathscreen.gameObject.SetActive(false);
+            if (deathscreen != null) deathscreen.gameObject.SetActive(false);
         }
-        helthBar.fillAmount = Helf/fullhelf;
 
-        helfText.text = Helf + " / " + fullhelf;
-
-        if(Helf <= 0)
+        if (helthBar != null)
         {
-            if(kakat == false)
+            helthBar.fillAmount = Helf / fullhelf;
+
+            // Pulsing red alert when health is at or below 25%
+            if (Helf / fullhelf <= 0.25f && Helf > 0)
+            {
+                float pulse = Mathf.PingPong(Time.unscaledTime * 4f, 1f);
+                helthBar.color = Color.Lerp(originalBarColor, Color.red, pulse);
+            }
+            else
+            {
+                helthBar.color = originalBarColor;
+            }
+        }
+
+        if (helfText != null)
+        {
+            helfText.text = Mathf.CeilToInt(Helf) + " / " + Mathf.CeilToInt(fullhelf);
+        }
+
+        if (Helf <= 0)
+        {
+            if (kakat == false)
             {
                 kakat = true;
                 Die();
@@ -67,7 +90,7 @@ public class helf : MonoBehaviour
         print(kakat);
         Isdead = true;
         Instantiate(desthEffect, player.transform.position, Quaternion.identity);
-        if(SuperPowerSelect.isvecowned == true)
+        if (SuperPowerSelect.isvecowned == true)
         {
             Instantiate(defvec, player.transform.position, Quaternion.identity);
         }
