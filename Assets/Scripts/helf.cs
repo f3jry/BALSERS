@@ -20,6 +20,8 @@ public class helf : MonoBehaviour
 
     public Text helfText;
 
+    private Color originalHealthBarColor;
+
     bool kakat = false;
 
     public GameObject defvec;
@@ -27,6 +29,10 @@ public class helf : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if (helthBar != null)
+        {
+            originalHealthBarColor = helthBar.color;
+        }
         fullhelf = 15;
         Helf = fullhelf;
         Isdead = false;
@@ -50,6 +56,19 @@ public class helf : MonoBehaviour
         helthBar.fillAmount = Helf/fullhelf;
 
         helfText.text = Helf + " / " + fullhelf;
+
+        if (helthBar != null)
+        {
+            if (helthBar.fillAmount <= 0.25f && !Isdead)
+            {
+                float pulse = Mathf.PingPong(Time.unscaledTime * 4f, 1f);
+                helthBar.color = Color.Lerp(originalHealthBarColor, Color.red, pulse);
+            }
+            else
+            {
+                helthBar.color = originalHealthBarColor;
+            }
+        }
 
         if(Helf <= 0)
         {
