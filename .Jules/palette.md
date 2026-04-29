@@ -1,0 +1,3 @@
+## 2025-05-14 - Low Health Pulsing Alert
+**Learning:** Implementing a pulsing visual alert for low resources (like health) significantly improves player awareness without cluttering the HUD. Using `Time.unscaledTime` ensures the alert remains consistent even during game pauses or time-scale effects. Caching the original UI component color in `Start()` is essential for maintaining design consistency when the alert is inactive.
+**Action:** Use `Mathf.PingPong` and `Color.Lerp` with `Time.unscaledTime` for resource-based HUD alerts. Always cache original colors and perform null checks on UI components.
